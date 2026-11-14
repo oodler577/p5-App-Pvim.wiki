@@ -1,6 +1,6 @@
 # pvim: a Perl-centric vi-style editor
 
-Current documented version: **0.1.3**. This is an experimental human-testing release.
+Current documented version: **0.1.4**. This is an experimental human-testing release.
 
 pvim runs from one Perl file with the standard Perl library. It needs no root access,
 compiler, make, curses, or required CPAN packages. Its interactive interface uses a

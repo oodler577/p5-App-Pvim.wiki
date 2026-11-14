@@ -1,6 +1,6 @@
 # Full embedded manual
 
-Generated from `pvim --manual` for version 0.1.3.
+Generated from `pvim --manual` for version 0.1.4.
 
 ```text
 NAME

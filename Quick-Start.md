@@ -7,12 +7,12 @@ suitable POSIX environments. Native Windows interactive mode is pending.
 Download the standalone Perl file into a writable directory:
 
 ```sh
-curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.3/pvim-standalone.pl -o pvim-standalone.pl
+curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.4/pvim-standalone.pl -o pvim-standalone.pl
 perl pvim-standalone.pl --version
 perl pvim-standalone.pl practice.pl
 ```
 
-If curl is unavailable, download [pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.3/pvim-standalone.pl)
+If curl is unavailable, download [pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.4/pvim-standalone.pl)
 in a browser and run `perl /path/to/pvim-standalone.pl practice.pl`.
 The older `pvim` asset is the same executable content under a shorter name.
 
