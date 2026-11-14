@@ -1,13 +1,13 @@
 # Releases and standalone packaging
 
 Use [GitHub Releases](https://github.com/oodler577/pvim/releases) and read the
-release's prerelease flag/notes. The current documented version is 0.1.2.
+release's prerelease flag/notes. The current documented version is 0.1.3.
 
 | Asset | Purpose |
 | --- | --- |
 | `pvim-standalone.pl` | Complete single-file editor, POD and CLI; run `perl pvim-standalone.pl file.pl` |
 | `pvim` | Identical executable bytes under a short command name |
-| `pvim-0.1.2.tar.gz` | Source, tests, tools, license texts and documentation |
+| `pvim-0.1.3.tar.gz` | Source, tests, tools, license texts and documentation |
 | `SHA256SUMS` | SHA-256 values for the three downloads above |
 
 There are no required non-core pvim modules to resolve. The one-file distribution

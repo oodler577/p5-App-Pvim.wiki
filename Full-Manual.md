@@ -1,6 +1,6 @@
 # Full embedded manual
 
-Generated from `pvim --manual` for version 0.1.2.
+Generated from `pvim --manual` for version 0.1.3.
 
 ```text
 NAME
@@ -52,6 +52,7 @@ NORMAL MODE
       Ctrl-F Ctrl-B        page forward / backward; PageDown / PageUp also work
       Ctrl-D Ctrl-U        half-page forward / backward
       Ctrl-L or L          redraw
+      Ctrl-Z               suspend to shell; fg resumes with a full redraw
       i a I A              insert before/after cursor, first nonblank/end of line
       o O                  open line below/above and insert
       R                    overwrite mode; Backspace moves left
@@ -82,7 +83,7 @@ EX COMMANDS
       :q / :q!             quit with unsaved guard / discard changes
       :e [file]            open or reload; :e! discards unsaved changes
       :enew / :enew!       new unnamed buffer, with unsaved guard / discard
-      :set number          show line numbers (default); :set nonumber hides
+      :set number          show yellow line numbers; :set nonumber hides (default)
       :set syntax          enable basic Perl colors; :set nosyntax disables
       :undo / :redo        undo / redo
       :123                 go to line 123; :$ goes to last line
@@ -91,19 +92,78 @@ EX COMMANDS
       :2,10s/foo/bar/gi    range, global, case insensitive
       :.,$s#old#new#g      current line through EOF, alternate delimiter
       :pt / :perltidy      format buffer if Perl::Tidy is installed
+      :! command           run a shell command and display output; no buffer edit
+      :.! command          filter the current line; !! opens this prompt
+      :r !command          insert command output below the current line
+      :0r !command         insert command output at the top of the file
+      :2,10! command       filter a line range; :.,$! command also works
+      :%! command          filter the whole buffer
       :help                short controls reminder
 
     Patterns are Perl regular expressions, not Vim regular expressions. Replacement
     supports "&" for the whole match, "\1" through "\9" for captures, "\t", and escaped
     delimiters/backslashes/ampersands. Replacement is never evaluated as Perl. Only "g"
     and "i" flags are accepted. Multiline substitutions, confirmation, Vim expression
-    replacement, named registers, macros, dot-repeat, shell escapes, splits, tabs, and
-    visual selection are not implemented.
+    replacement, named registers, macros, dot-repeat, splits, tabs, and visual selection
+    are not implemented.
 
     Perltidy uses the installed "Perl::Tidy" module with "-npro -l=500", ignores
     project/user tidy profiles, and never invokes a shell. Formatting is undoable and
     does not save. Formatting is capped at 8 MiB and 200,000 lines because Perl::Tidy
     materializes the whole source. Failure leaves the buffer unchanged.
+
+PERL FEATURES
+    Perl highlighting is an approximate single-line lexer for common keywords,
+    variables, simple quoted strings, comments and numbers. ":set syntax" and ":set
+    nosyntax" toggle it. It does not fully parse Perl: heredocs, multiline quotes, POD,
+    regex literals and embedded languages need more work. Horizontal clipping can lose
+    lexical context. There is no language server, completion, buffer-aware "perl -c"
+    command, debugger or integrated test runner yet.
+
+    "\t" (backslash then t), ":pt" and ":perltidy" invoke optional Perl::Tidy. Search
+    and substitution use Perl regexes. Batch commands expose the same editor engine for
+    automation. External filters can invoke installed tools explicitly. Visual
+    selection, including characterwise "v" and linewise "V", is not present.
+
+SHELL FILTERS
+    ":! command" runs a shell command and displays output without altering the buffer.
+    Interactive use waits for Enter before returning to the editing screen. ":.!
+    command" sends the current line to the command's stdin and replaces it with stdout.
+    Normal-mode "!!" opens the current-line filter prompt. ":2,10! command", ":.,$!
+    command" and ":%! command" filter ranges or the entire file. Output can grow, shrink
+    or delete the selected lines. A replacement is one undo unit and never saves
+    automatically.
+
+    ":r !command" inserts stdout below the current line; ":0r !command" inserts it at
+    the top. An explicit read address inserts below that line. Read commands do not send
+    the existing buffer as stdin. Empty read output leaves the buffer alone.
+
+      :! ls
+      :.! tr '[:lower:]' '[:upper:]'
+      :2,10! sort
+      :%! perl -pe 's/old/new/g'
+      :%! perltidy -st -npro -l=500
+      :r !date
+
+    This follows Vim's separation of execution, filtering and reading command output.
+    Command-history ":!!", filename "%"/"#" expansion inside shell commands, general
+    "!motion" filters, and ordinary ":r file" are not implemented yet. Only explicitly
+    typed shell/read/filter commands execute programs.
+
+    POSIX uses "/bin/sh -c"; native Windows batch uses COMSPEC/cmd.exe. Commands must
+    read stdin and write replacement text to stdout; pipelines/redirection follow the
+    shell's semantics. A nonzero command status, output-read error or edit failure
+    leaves the buffer unchanged. Up to 4096 stderr bytes become a status diagnostic.
+    Successful empty stdout deletes the selected lines. A filter is not a syntax-check
+    command: "perl -c" normally emits no replacement source and would erase its range on
+    success. Use ":! perl -c path/to/saved.pl" or Ctrl-Z / "fg" for checks. These check
+    the saved file, not unsaved buffer text.
+
+    Capture files prevent stdout/stderr pipe deadlocks and bound capture RAM. Input,
+    output and the replacement line index use temporary disk; the external command has
+    its own resource requirements. Commands are synchronous. Interactive tty state and
+    the main screen are restored while a filter runs, then editing resumes. Shell
+    commands can modify external files; undo reverses only the buffer edit.
 
 LARGE FILES AND PERFORMANCE
     Opening streams the file into a private temporary backing file while building a
@@ -144,7 +204,18 @@ FILE SAFETY AND ENCODING
     an atomic compare-and-swap against concurrent writers. Avoid concurrent edits.
 
     On normal exit and handled terminal errors the tty is restored. SIGKILL, power
-    failure and terminal loss can lose unsaved edits; this release has no recovery.
+    failure and terminal loss can lose unsaved edits; this release has no recovery. All
+    handled interactive exits restore the main screen and emit a newline. Ctrl-Z
+    restores terminal settings and suspends the editor from normal, insert, replace,
+    command-prompt or splash mode. Resume the shell job with "fg" to restore the editing
+    screen and mode, retaining unsaved changes. External SIGTSTP follows the same path.
+    Bracketed-paste control bytes do not trigger suspension.
+
+    Line numbers are off by default. ":set number" uses a right-aligned three-column
+    number field in ANSI yellow, followed by one separating space. The field widens for
+    four or more digits without truncating numbers. ":set nosyntax" disables Perl text
+    highlighting independently of the yellow number gutter.
+
     Ctrl-C is a normal input byte in raw mode; use Escape then ":q" to quit. Terminal
     resize is handled at the next keypress. Native Windows interactive UI is pending.
 

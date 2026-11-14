@@ -14,7 +14,7 @@ is insufficient; this is distinct from needing CPAN dependencies for pvim.
 
 ## Standalone file
 
-[pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.2/pvim-standalone.pl)
+[pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.3/pvim-standalone.pl)
 is the complete editor, including its POD and CLI help. It has the same bytes as
 the `pvim` download. All pvim packages are already embedded in that file, so no
 additional fat-packing step or extraction is required. It uses the host's core
@@ -22,7 +22,7 @@ Perl library; it does not embed a Perl interpreter or the optional formatter.
 
 ```sh
 mkdir -p "$HOME/.local/bin"
-curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.2/pvim-standalone.pl -o "$HOME/.local/bin/pvim"
+curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.3/pvim-standalone.pl -o "$HOME/.local/bin/pvim"
 chmod +x "$HOME/.local/bin/pvim"
 "$HOME/.local/bin/pvim" --version
 "$HOME/.local/bin/pvim" file.pl
@@ -37,7 +37,7 @@ an explicit interpreter: `perl "$HOME/.local/bin/pvim" file.pl`.
 Download `SHA256SUMS` alongside the exact release asset, then compare its entry:
 
 ```sh
-curl -fLO https://github.com/oodler577/pvim/releases/download/v0.1.2/SHA256SUMS
+curl -fLO https://github.com/oodler577/pvim/releases/download/v0.1.3/SHA256SUMS
 sha256sum pvim-standalone.pl
 ```
 

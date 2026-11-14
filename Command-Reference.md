@@ -15,6 +15,7 @@ For worked examples, see [Modes and Editing](Modes-and-Editing),
   Ctrl-F Ctrl-B        page forward / backward; PageDown / PageUp also work
   Ctrl-D Ctrl-U        half-page forward / backward
   Ctrl-L or L          redraw
+  Ctrl-Z               suspend to shell; fg resumes with a full redraw
   i a I A              insert before/after cursor, first nonblank/end of line
   o O                  open line below/above and insert
   R                    overwrite mode; Backspace moves left
@@ -41,7 +42,7 @@ For worked examples, see [Modes and Editing](Modes-and-Editing),
   :q / :q!             quit with unsaved guard / discard changes
   :e [file]            open or reload; :e! discards unsaved changes
   :enew / :enew!       new unnamed buffer, with unsaved guard / discard
-  :set number          show line numbers (default); :set nonumber hides
+  :set number          show yellow line numbers; :set nonumber hides (default)
   :set syntax          enable basic Perl colors; :set nosyntax disables
   :undo / :redo        undo / redo
   :123                 go to line 123; :$ goes to last line
@@ -50,6 +51,12 @@ For worked examples, see [Modes and Editing](Modes-and-Editing),
   :2,10s/foo/bar/gi    range, global, case insensitive
   :.,$s#old#new#g      current line through EOF, alternate delimiter
   :pt / :perltidy      format buffer if Perl::Tidy is installed
+  :! command           run a shell command and display output; no buffer edit
+  :.! command          filter the current line; !! opens this prompt
+  :r !command          insert command output below the current line
+  :0r !command         insert command output at the top of the file
+  :2,10! command       filter a line range; :.,$! command also works
+  :%! command          filter the whole buffer
   :help                short controls reminder
 ```
 
