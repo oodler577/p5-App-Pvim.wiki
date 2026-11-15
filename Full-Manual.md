@@ -1,17 +1,18 @@
 # Full embedded manual
 
-Generated from `pvim --manual` for version 0.1.5.
+Generated from `pvim --manual` for version 0.1.6.
 
 ```text
 NAME
     pvim - a portable, Perl-centric vi-style terminal editor
 
 SYNOPSIS
-      perl pvim [--no-splash] [file]
-      perl pvim --help
-      perl pvim --manual
-      perl pvim --version
-      perl pvim --batch -c '%s/old/new/g' -c w file
+      pvim [--no-splash] [file]
+      pvim --help
+      pvim --manual
+      pvim -v
+      pvim --version
+      pvim --batch -c '%s/old/new/g' -c w file
 
 DESCRIPTION
     pvim is an early human-testing release, not a Vim-compatible implementation. The
@@ -24,8 +25,9 @@ OPTIONS
     --help, -h
         Print usage. --manual prints this full manual without requiring perldoc.
 
-    --version
-        Print editor and interpreter versions.
+    --version, -v
+        Print editor and interpreter versions. "-v" is a user-confirmed pvim shortcut;
+        Vim reserves that flag for Vi mode and uses "--version" for version output.
 
     --batch
         Execute -c commands in order without opening a terminal. Changes are saved only
@@ -39,7 +41,8 @@ OPTIONS
         with "-".
 
     --no-splash
-        Suppress the initial unnamed-buffer splash.
+        Suppress the initial unnamed-buffer splash. Opening splash text is centered
+        horizontally and vertically, and recenters when the terminal is resized.
 
 NORMAL MODE
     Escape returns to normal mode and cancels pending operators. Most movement and edit
@@ -216,11 +219,13 @@ FILE SAFETY AND ENCODING
     resize is handled at the next keypress. Native Windows interactive UI is pending.
 
 INSTALLATION
-    Copy this one file to any user-writable directory. Run "perl /path/to/pvim". On
-    POSIX, "chmod +x pvim" permits direct execution using the Perl in PATH. No root,
-    compiler, make, module installation, or separate fat-packing step is required. The
-    release's "pvim" file is already the standalone distribution. See README.md and
-    docs/TESTING.md for CI and human-test instructions.
+    Install the CPAN-format tarball with "cpanm", then run "pvim file.pl" or "pvim -v".
+    For the standalone download, save it as "pvim", run "chmod +x pvim", then "./pvim
+    file.pl". Put it in a directory on PATH to call it as "pvim" anywhere. The
+    executable uses the Perl interpreter on PATH. The standalone route needs no root,
+    compiler, make, module installation or separate fat-packing step. The release's
+    "pvim" file is already self-contained. See README.md and docs/TESTING.md for CI and
+    human-test instructions.
 
 AUTHOR
     Brett Estrade and contributors. Built as an experimental Perl-centric editor.
