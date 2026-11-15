@@ -1,13 +1,13 @@
 # Full embedded manual
 
-Generated from `pvim --manual` for version 0.1.4.
+Generated from `pvim --manual` for version 0.1.5.
 
 ```text
 NAME
     pvim - a portable, Perl-centric vi-style terminal editor
 
 SYNOPSIS
-      perl pvim [--no-splash] [--no-syntax] [file]
+      perl pvim [--no-splash] [file]
       perl pvim --help
       perl pvim --manual
       perl pvim --version
@@ -38,8 +38,8 @@ OPTIONS
         expansion or command execution is performed. Use "--" before filenames beginning
         with "-".
 
-    --no-splash, --no-syntax
-        Suppress the initial unnamed-buffer splash or disable syntax colors.
+    --no-splash
+        Suppress the initial unnamed-buffer splash.
 
 NORMAL MODE
     Escape returns to normal mode and cancels pending operators. Most movement and edit
@@ -84,7 +84,6 @@ EX COMMANDS
       :e [file]            open or reload; :e! discards unsaved changes
       :enew / :enew!       new unnamed buffer, with unsaved guard / discard
       :set number          show yellow line numbers; :set nonumber hides (default)
-      :set syntax          enable basic Perl colors; :set nosyntax disables
       :undo / :redo        undo / redo
       :123                 go to line 123; :$ goes to last line
       :s/foo/bar/          replace first occurrence on current line
@@ -113,12 +112,10 @@ EX COMMANDS
     materializes the whole source. Failure leaves the buffer unchanged.
 
 PERL FEATURES
-    Perl highlighting is an approximate single-line lexer for common keywords,
-    variables, simple quoted strings, comments and numbers. ":set syntax" and ":set
-    nosyntax" toggle it. It does not fully parse Perl: heredocs, multiline quotes, POD,
-    regex literals and embedded languages need more work. Horizontal clipping can lose
-    lexical context. There is no language server, completion, buffer-aware "perl -c"
-    command, debugger or integrated test runner yet.
+    Syntax highlighting is deferred. File text is displayed without language colors. The
+    optional yellow line-number gutter and terminal status styling remain. There is no
+    language server, completion, buffer-aware "perl -c" command, debugger or integrated
+    test runner yet.
 
     "\t" (backslash then t), ":pt" and ":perltidy" invoke optional Perl::Tidy. Search
     and substitution use Perl regexes. Batch commands expose the same editor engine for
@@ -189,9 +186,8 @@ LARGE FILES AND PERFORMANCE
 FILE SAFETY AND ENCODING
     The editor is byte oriented. Printable ASCII and tabs display normally; other bytes
     display as "<HH>", preserving their bytes. It does not provide Unicode
-    character/grapheme editing. Perl highlighting is an approximate single-line lexer;
-    heredocs, multiline quoting, POD, regex literals and embedded languages are not
-    parsed. Long lines pan horizontally; they do not wrap.
+    character/grapheme editing. No language lexer runs during display. Long lines pan
+    horizontally; they do not wrap.
 
     Untouched LF/CRLF line endings, mixed endings, and a missing final newline survive
     round trips. New lines use the first observed newline style. A new unnamed/file
@@ -213,8 +209,8 @@ FILE SAFETY AND ENCODING
 
     Line numbers are off by default. ":set number" uses a right-aligned three-column
     number field in ANSI yellow, followed by one separating space. The field widens for
-    four or more digits without truncating numbers. ":set nosyntax" disables Perl text
-    highlighting independently of the yellow number gutter.
+    four or more digits without truncating numbers. The number color is terminal UI
+    styling, independent of the deferred syntax-highlighting feature.
 
     Ctrl-C is a normal input byte in raw mode; use Escape then ":q" to quit. Terminal
     resize is handled at the next keypress. Native Windows interactive UI is pending.

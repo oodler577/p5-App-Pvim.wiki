@@ -43,7 +43,6 @@ For worked examples, see [Modes and Editing](Modes-and-Editing),
   :e [file]            open or reload; :e! discards unsaved changes
   :enew / :enew!       new unnamed buffer, with unsaved guard / discard
   :set number          show yellow line numbers; :set nonumber hides (default)
-  :set syntax          enable basic Perl colors; :set nosyntax disables
   :undo / :redo        undo / redo
   :123                 go to line 123; :$ goes to last line
   :s/foo/bar/          replace first occurrence on current line
