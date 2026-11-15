@@ -1,6 +1,6 @@
 # Full embedded manual
 
-Generated from `pvim --manual` for version 0.1.8.
+Generated from `pvim --manual` for version 0.1.9.
 
 ```text
 NAME
@@ -8,6 +8,8 @@ NAME
 
 SYNOPSIS
       pvim [--no-splash] [file]
+      printf 'hi\n' | pvim
+      printf 'hi\n' | pvim -
       pvim --help
       pvim --manual
       pvim -v
@@ -46,6 +48,31 @@ OPTIONS
     --no-splash
         Suppress the initial unnamed-buffer splash. Opening splash text is centered
         horizontally and vertically, and recenters when the terminal is resized.
+
+STANDARD INPUT
+    "pvim -" imports standard input into an unnamed, modified buffer, as in Vim.
+    Interactive "pvim" with no filename also imports redirected or piped stdin when
+    stdin is not a terminal. This automatic detection is a user-confirmed exception to
+    Vim's explicit "-" convention. Use "pvim ./-" for a file named "-". With a named
+    file, stdin is not imported; interactive use requires terminal stdin.
+
+      printf 'hi\n' | pvim
+      cat source.pl | pvim -
+      pvim < source.pl
+      printf 'old\n' | pvim --batch -c 's/old/new/' -c 'w result.txt' -
+
+    Input is streamed to the disk-backed store until EOF, preserving bytes and line
+    endings. Empty input is also marked unsaved. ":w filename" saves it; ":q" refuses to
+    discard it, and ":q!" explicitly discards it. No startup splash is shown. A producer
+    that never closes its output prevents editing from starting; finish or stop that
+    producer first. Temporary-disk and giant-line limits still apply.
+
+    Interactive keystrokes are read separately from the POSIX controlling terminal
+    ("/dev/tty"); input text is never executed as editor commands. Terminal stdout is
+    required. Without a controlling terminal, startup fails before consuming the input.
+    Redirecting screen output into another pipeline is not supported. "--batch" imports
+    stdin only with explicit "-" and requires no terminal. It never writes the imported
+    buffer unless a write command is supplied.
 
 NORMAL MODE
     Escape returns to normal mode and cancels pending operators. Most movement and edit
@@ -229,6 +256,16 @@ INSTALLATION
     compiler, make, module installation or separate fat-packing step. The release's
     "pvim" file is already self-contained. See README.md and docs/TESTING.md for CI and
     human-test instructions.
+
+BUGS AND SUPPORT
+    This is an experimental editor for human testing. Keep backups of important files;
+    crash recovery is not implemented. Supported controls and known limits are listed
+    above. Report bugs at <https://github.com/oodler577/pvim/issues>. Include "pvim -v",
+    operating system, terminal and a minimal reproduction; remove private file contents.
+    Documentation: <https://github.com/oodler577/pvim/wiki>.
+
+SEE ALSO
+    App::Pvim, Perl::Tidy, <https://github.com/oodler577/pvim>
 
 AUTHOR
     Brett Estrade and contributors. Built as an experimental Perl-centric editor.
