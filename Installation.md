@@ -19,7 +19,7 @@ is insufficient; this is distinct from needing CPAN dependencies for pvim.
 
 ## Standalone file
 
-[pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.12/pvim-standalone.pl)
+[pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.13/pvim-standalone.pl)
 is the complete editor, including its POD and CLI help. It has the same bytes as
 the `pvim` download. All pvim packages are already embedded in that file, so no
 additional fat-packing step or extraction is required. It uses the host's core
@@ -27,7 +27,7 @@ Perl library; it does not embed a Perl interpreter or the optional formatter.
 
 ```sh
 mkdir -p "$HOME/.local/bin"
-curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.12/pvim-standalone.pl -o "$HOME/.local/bin/pvim"
+curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.13/pvim-standalone.pl -o "$HOME/.local/bin/pvim"
 chmod +x "$HOME/.local/bin/pvim"
 "$HOME/.local/bin/pvim" -v
 "$HOME/.local/bin/pvim" file.pl
@@ -42,7 +42,7 @@ the Perl interpreter on PATH through its shebang.
 Download `SHA256SUMS` alongside the exact release asset, then compare its entry:
 
 ```sh
-curl -fLO https://github.com/oodler577/pvim/releases/download/v0.1.12/SHA256SUMS
+curl -fLO https://github.com/oodler577/pvim/releases/download/v0.1.13/SHA256SUMS
 sha256sum "$HOME/.local/bin/pvim"
 ```
 
@@ -74,8 +74,8 @@ App::Pvim is prepared for future CPAN publication, but has not been uploaded by
 this work. To install the GitHub release's CPAN-format tarball into your account:
 
 ```sh
-tar -xzf App-Pvim-0.1.12.tar.gz
-cd App-Pvim-0.1.12
+tar -xzf App-Pvim-0.1.13.tar.gz
+cd App-Pvim-0.1.13
 perl Makefile.PL INSTALL_BASE="$HOME/.local/pvim"
 make test
 make install
