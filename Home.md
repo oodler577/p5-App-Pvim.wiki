@@ -2,7 +2,7 @@
 
 Opening title: **pvim - portable vim clone**.
 
-Current documented version: **0.1.9**. This is an experimental human-testing release implementing a small vi-style subset.
+Current documented version: **0.1.10**. This is an experimental human-testing release implementing a small vi-style subset.
 Interactive support is verified on Linux/macOS; Windows supports batch/engine use.
 See [Portability](Portability) for the evidence and unverified platforms.
 
