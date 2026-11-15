@@ -7,7 +7,7 @@ suitable POSIX environments. Native Windows interactive mode is pending.
 Install the release with cpanm, then use the command directly:
 
 ```sh
-cpanm https://github.com/oodler577/pvim/releases/download/v0.1.7/App-Pvim-0.1.7.tar.gz
+cpanm https://github.com/oodler577/pvim/releases/download/v0.1.8/App-Pvim-0.1.8.tar.gz
 pvim -v
 pvim practice.pl
 ```
@@ -15,13 +15,13 @@ pvim practice.pl
 For the standalone route, no build/install step is needed:
 
 ```sh
-curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.7/pvim-standalone.pl -o pvim
+curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.8/pvim-standalone.pl -o pvim
 chmod +x pvim
 ./pvim -v
 ./pvim practice.pl
 ```
 
-If curl is unavailable, download [pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.7/pvim-standalone.pl)
+If curl is unavailable, download [pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.8/pvim-standalone.pl)
 in a browser, save it as `pvim`, make it executable, and run `./pvim practice.pl`.
 Put it in a directory on PATH to invoke it as `pvim` from anywhere. The `pvim`
 release asset contains the same executable bytes.
@@ -33,7 +33,7 @@ release asset contains the same executable bytes.
 5. Type `:q` and press Enter to quit.
 6. Back in the shell, run `perl practice.pl`.
 
-To start without a filename, use `pvim` (or `./pvim` in the download directory). The splash
+To start without a filename, use `pvim` (or `./pvim` in the download directory). The splash, titled “pvim - portable vim clone”,
 appears with “Support Us at PerlCommunity.org”, centered horizontally and vertically; press any key to dismiss it. That key is consumed by the splash. Press `i`
 again to begin inserting. Save an unnamed buffer using `:w practice.pl`.
 

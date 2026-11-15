@@ -1,6 +1,6 @@
 # Full embedded manual
 
-Generated from `pvim --manual` for version 0.1.7.
+Generated from `pvim --manual` for version 0.1.8.
 
 ```text
 NAME
@@ -15,11 +15,14 @@ SYNOPSIS
       pvim --batch -c '%s/old/new/g' -c w file
 
 DESCRIPTION
-    pvim is an early human-testing release, not a Vim-compatible implementation. The
-    editor, disk-backed store, terminal driver, CLI, and this manual are one Perl file.
-    No CPAN modules are required. Perl 5.10.0 or later is the target. An
-    ANSI/VT100-compatible POSIX terminal is required for interactive use. Native Windows
-    supports batch commands and engine tests; use WSL for the UI.
+    The opening title is "pvim - portable vim clone". This identifies an early vi-style
+    editor with a limited command subset, not a Vim-compatible implementation.
+    Interactive portability is tested on Linux and macOS; native Windows supports
+    batch/engine use. Other POSIX systems and 32-bit builds are not yet verified. This
+    is a human-testing release. The editor, disk-backed store, terminal driver, CLI, and
+    this manual are one Perl file. No CPAN modules are required. Perl 5.10.0 or later is
+    the target. An ANSI/VT100-compatible POSIX terminal is required for interactive use.
+    Native Windows supports batch commands and engine tests; use WSL for the UI.
 
 OPTIONS
     --help, -h

@@ -1,14 +1,14 @@
 # Releases and standalone packaging
 
 Use [GitHub Releases](https://github.com/oodler577/pvim/releases) and read the
-release's prerelease flag/notes. The current documented version is 0.1.7.
+release's prerelease flag/notes. The current documented version is 0.1.8.
 
 | Asset | Purpose |
 | --- | --- |
 | `pvim-standalone.pl` | Complete single-file editor, POD and CLI; install as executable `pvim` and run `pvim file.pl` |
 | `pvim` | Identical executable bytes under a short command name |
-| `pvim-0.1.7.tar.gz` | Source, tests, tools, license texts and documentation |
-| `App-Pvim-0.1.7.tar.gz` | CPAN-format source distribution for future App::Pvim publication |
+| `pvim-0.1.8.tar.gz` | Source, tests, tools, license texts and documentation |
+| `App-Pvim-0.1.8.tar.gz` | CPAN-format source distribution for future App::Pvim publication |
 | `SHA256SUMS` | SHA-256 values for all release downloads |
 
 There are no required non-core pvim modules to resolve. The one-file distribution
@@ -20,7 +20,8 @@ standard library is still required; see [Installation](Installation).
 
 1. Make code, tests, POD and wiki-source changes on `master`.
 2. Run `prove t`, the POSIX PTY suite, `perl tools/wiki.pl --check`, and relevant benchmarks.
-3. Update the embedded version, splash, Changes and release notes together.
+3. Update the embedded version, Changes and release notes together. Keep the
+   splash title versionless: `pvim - portable vim clone`.
 4. Run `perl tools/release.pl`; check the generated checksums and standalone script.
 5. Commit/push and create an annotated `vVERSION` tag.
 6. The tag workflow runs the platform/version suite, minimal-distro checks,
