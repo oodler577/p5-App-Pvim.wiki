@@ -1,4 +1,4 @@
-**pvim 0.1.6**
+**pvim 0.1.7**
 
 - [Home](Home)
 - [Quick Start](Quick-Start)
