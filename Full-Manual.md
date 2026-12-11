@@ -1,6 +1,6 @@
 # Full embedded manual
 
-Generated from `pvim --manual` for version 0.1.13.
+Generated from `pvim --manual` for version 0.1.16.
 
 ```text
 NAME
@@ -15,6 +15,7 @@ SYNOPSIS
       pvim -v
       pvim --version
       pvim --batch -c '%s/old/new/g' -c w file
+      pvim -p first.pl "second file.pl"
 
 DESCRIPTION
     pvim is for those accounts where Perl is there and Vim isn't. You have a shell,
@@ -23,9 +24,9 @@ DESCRIPTION
     still like to have a capable editor there.
 
     The goal is a highly capable, Perl-centric Vim replacement that you can copy into
-    your own account and use. One Perl file, core modules, Perl 5.10 and up. No root, no
-    compiler, and no CPAN dependency hunt to get the editor running. The standalone
-    download includes the editor and this manual.
+    your own account and use. One Perl file and Perl 5.10 and up. No root, no compiler,
+    and no CPAN dependency hunt to get the editor running. The standalone download
+    includes the editor and this manual.
 
     The basics are here: normal/insert/replace modes, familiar motions, search,
     substitution, undo/redo, shell commands and filters, and optional perltidy. Large
@@ -33,24 +34,25 @@ DESCRIPTION
     whole thing in RAM. Vim is the reference for command behavior; search and
     substitution use Perl regular expressions.
 
-    This is still an early release. Visual selection, tabs, splits, dot-repeat,
-    Vimscript and plugin support aren't here yet. Text editing is byte oriented, and
-    there is no crash recovery. The goal is a useful Vim replacement for these systems;
-    the supported commands and present limits are spelled out below.
+    This is still an early release. Visual selection, splits, dot-repeat, Vimscript and
+    plugin support aren't here yet. Text editing is byte oriented, and there is no crash
+    recovery. The goal is a useful Vim replacement for these systems; the supported
+    commands and present limits are spelled out below.
 
 REQUIREMENTS
-    You need Perl 5.10+ with its standard library, a POSIX shell account with an
-    ANSI/VT100 terminal, and writable space for temporary files and your edits. A
-    hosting account that only runs CGI scripts, without an interactive shell, won't
-    provide the terminal needed for full-screen editing. Local scripts must be allowed
-    to run under your account's existing restrictions.
+    You need Perl 5.10+ with its standard library and writable space for temporary files
+    and your edits. On Unix use a POSIX tty with an ANSI/VT100 terminal. Native Windows
+    interactive editing uses a VT-capable console and the Win32::API and Win32API::File
+    libraries supplied by stock Strawberry Perl. A hosting account that only runs CGI
+    scripts, without an interactive shell, won't provide the terminal needed for
+    full-screen editing. Local scripts must be allowed to run under your account's
+    existing restrictions.
 
     The standalone file includes pvim, not Perl itself or missing core libraries. Some
     distributions split the standard library into separate OS packages. Perl::Tidy is
-    optional; everything else the editor needs comes with a full Perl.
+    optional. The Unix and batch paths use the standard library.
 
-    Interactive tests cover Linux and macOS. Native Windows supports the editing engine
-    and batch commands; its console UI isn't implemented. Other Unix systems, 32-bit
+    See the portability record for interactive test coverage. Other Unix systems, 32-bit
     builds and vintage machines still need testing. See
     <https://github.com/oodler577/pvim/blob/master/docs/PORTABILITY.md> for the record.
     The earliest tested Perl is 5.10.1; 5.10.0 is the compatibility target.
@@ -97,8 +99,8 @@ STANDARD INPUT
     for EOF before editing begins. A command that keeps writing forever needs to finish
     or be terminated first. Temporary-disk and giant-line limits still apply.
 
-    Interactive keystrokes are read separately from the POSIX controlling terminal
-    ("/dev/tty"); input text is never executed as editor commands. Terminal stdout is
+    Interactive keystrokes come from the attached terminal ("/dev/tty" on Unix or
+    "CONIN$" on Windows). Imported input is treated as file bytes. Terminal stdout is
     required. Without a controlling terminal, startup fails before consuming the input.
     Redirecting screen output into another pipeline is not supported. "--batch" imports
     stdin only with explicit "-" and requires no terminal. It never writes the imported
@@ -166,8 +168,24 @@ EX COMMANDS
     supports "&" for the whole match, "\1" through "\9" for captures, "\t", and escaped
     delimiters/backslashes/ampersands. Replacement is never evaluated as Perl. Only "g"
     and "i" flags are accepted. Multiline substitutions, confirmation, Vim expression
-    replacement, named registers, macros, dot-repeat, splits, tabs, and visual selection
-    are not implemented.
+    replacement, named registers, macros, dot-repeat, splits, and visual selection are
+    not implemented.
+
+  Tabs
+    Start with "pvim -p first.pl second.pl" or use ":tabedit filename" to open a file in
+    a new tab. Use ":tabnew" to start an unnamed document. Ex filenames are literal, so
+    use ":tabedit second file.pl" for a name with spaces. The tab bar highlights the
+    current tab and marks edits with "+".
+
+    Use "gt" and "gT" to move forward and backward, or "3gt" to jump to tab three.
+    ":tabnext" and ":tabprevious" also work. Every tab remembers its cursor and scroll
+    position. Tabs on the same file share edits and undo history.
+
+    ":wq" writes the current file and closes its tab. ":q" closes the current tab and
+    exits when the last tab closes. ":tabclose" leaves at least one tab open. Closing
+    the last view of a modified file requires saving it or explicitly discarding changes
+    with ":q!" or ":tabclose!". ":qa" checks every open document before exiting. ":qa!"
+    discards all unsaved edits and exits.
 
     Perltidy uses the installed "Perl::Tidy" module with "-npro -l=500", ignores
     project/user tidy profiles, and never invokes a shell. Formatting is undoable and
@@ -212,14 +230,14 @@ SHELL FILTERS
     "!motion" filters, and ordinary ":r file" are not implemented yet. Only explicitly
     typed shell/read/filter commands execute programs.
 
-    POSIX uses "/bin/sh -c"; native Windows batch uses COMSPEC/cmd.exe. Commands must
-    read stdin and write replacement text to stdout; pipelines/redirection follow the
-    shell's semantics. A nonzero command status, output-read error or edit failure
-    leaves the buffer unchanged. Up to 4096 stderr bytes become a status diagnostic.
-    Successful empty stdout deletes the selected lines. A filter is not a syntax-check
-    command: "perl -c" normally emits no replacement source and would erase its range on
-    success. Use ":! perl -c path/to/saved.pl" or Ctrl-Z / "fg" for checks. These check
-    the saved file, not unsaved buffer text.
+    POSIX uses "/bin/sh -c"; native Windows uses COMSPEC/cmd.exe. Commands must read
+    stdin and write replacement text to stdout; pipelines/redirection follow the shell's
+    semantics. A nonzero command status, output-read error or edit failure leaves the
+    buffer unchanged. Up to 4096 stderr bytes become a status diagnostic. Successful
+    empty stdout deletes the selected lines. A filter is not a syntax-check command:
+    "perl -c" normally emits no replacement source and would erase its range on success.
+    Use ":! perl -c path/to/saved.pl" or Ctrl-Z / "fg" for checks. These check the saved
+    file, not unsaved buffer text.
 
     Capture files prevent stdout/stderr pipe deadlocks and bound capture RAM. Input,
     output and the replacement line index use temporary disk; the external command has
@@ -264,11 +282,11 @@ FILE SAFETY AND ENCODING
 
     On normal exit and handled terminal errors the tty is restored. SIGKILL, power
     failure and terminal loss can lose unsaved edits; this release has no recovery. All
-    handled interactive exits restore the main screen and emit a newline. Ctrl-Z
-    restores terminal settings and suspends the editor from normal, insert, replace,
-    command-prompt or splash mode. Resume the shell job with "fg" to restore the editing
-    screen and mode, retaining unsaved changes. External SIGTSTP follows the same path.
-    Bracketed-paste control bytes do not trigger suspension.
+    handled interactive exits restore the main screen and emit a newline. On POSIX,
+    Ctrl-Z restores terminal settings and suspends the editor from normal, insert,
+    replace, command-prompt or splash mode. Resume the shell job with "fg" to restore
+    the editing screen and mode, retaining unsaved changes. External SIGTSTP follows the
+    same path. Bracketed-paste control bytes do not trigger suspension.
 
     Line numbers are off by default. ":set number" uses a right-aligned three-column
     number field in ANSI yellow, followed by one separating space. The field widens for
@@ -276,7 +294,8 @@ FILE SAFETY AND ENCODING
     styling, independent of the deferred syntax-highlighting feature.
 
     Ctrl-C is a normal input byte in raw mode; use Escape then ":q" to quit. Terminal
-    resize is handled at the next keypress. Native Windows interactive UI is pending.
+    resize is handled through events on Windows. In Windows Command Prompt, switch to
+    Insert mode before pasting. Console keyboard text is limited to ASCII.
 
 INSTALLATION
     If you don't have install privileges, use the standalone file. Download "pvim" or
@@ -288,7 +307,12 @@ INSTALLATION
 
     That's the editor. There is nothing to compile or unpack at startup. It uses the
     Perl interpreter on PATH and needs no make, gcc, module installation or separate
-    fat-packing step. The two standalone release assets have identical bytes.
+    fat-packing step. The two Unix standalone release assets have identical bytes.
+
+    On Windows, download "pvim.cmd" and start Strawberry Perl's portable shell
+    ("portableshell.bat") or use a Command Prompt with Strawberry Perl on PATH. Run
+    "pvim notes.txt" from the download folder or put that folder on PATH. The launcher
+    and editor are in the same file. No CPAN install is needed on stock Strawberry Perl.
 
     To keep it in your account:
 

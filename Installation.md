@@ -9,7 +9,7 @@ shell/terminal; CGI access alone doesn't provide a full-screen editor.
 
 - Full Perl **5.10+**, including its standard modules (POSIX, Digest::SHA,
   File::Temp, Getopt::Long, Pod::Usage and the other bundled libraries).
-- A POSIX tty and ANSI/VT100 terminal for interactive editing.
+- A POSIX tty and ANSI/VT100 terminal, or a VT-capable Windows Command Prompt with Strawberry Perl.
 - Writable temporary disk space; see [Large Files](Large-Files).
 - Optional `Perl::Tidy`, for formatting only.
 
@@ -19,7 +19,7 @@ is insufficient; this is distinct from needing CPAN dependencies for pvim.
 
 ## Standalone file
 
-[pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.13/pvim-standalone.pl)
+[pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.16/pvim-standalone.pl)
 is the complete editor, including its POD and CLI help. It has the same bytes as
 the `pvim` download. All pvim packages are already embedded in that file, so no
 additional fat-packing step or extraction is required. It uses the host's core
@@ -27,7 +27,7 @@ Perl library; it does not embed a Perl interpreter or the optional formatter.
 
 ```sh
 mkdir -p "$HOME/.local/bin"
-curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.13/pvim-standalone.pl -o "$HOME/.local/bin/pvim"
+curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.16/pvim-standalone.pl -o "$HOME/.local/bin/pvim"
 chmod +x "$HOME/.local/bin/pvim"
 "$HOME/.local/bin/pvim" -v
 "$HOME/.local/bin/pvim" file.pl
@@ -37,12 +37,21 @@ If `~/.local/bin` is in your PATH, run `pvim file.pl`. Otherwise use its full pa
 or add that directory to your shell's PATH configuration. The executable selects
 the Perl interpreter on PATH through its shebang.
 
+## Windows Command Prompt
+
+Download [pvim.cmd](https://github.com/oodler577/pvim/releases/download/v0.1.16/pvim.cmd).
+Start Strawberry Perl Portable with `portableshell.bat` or open a Command Prompt
+with Strawberry Perl on PATH. Run `pvim notes.txt` from the download folder or
+put that folder on PATH. Quote paths with spaces, for example
+`pvim "notes file.txt"`. Press `i` to edit, Escape to leave Insert mode, and
+enter `:wq` to save and return to the prompt. Paste into Insert mode.
+
 ## Check downloads
 
 Download `SHA256SUMS` alongside the exact release asset, then compare its entry:
 
 ```sh
-curl -fLO https://github.com/oodler577/pvim/releases/download/v0.1.13/SHA256SUMS
+curl -fLO https://github.com/oodler577/pvim/releases/download/v0.1.16/SHA256SUMS
 sha256sum "$HOME/.local/bin/pvim"
 ```
 
@@ -74,8 +83,8 @@ App::Pvim is prepared for future CPAN publication, but has not been uploaded by
 this work. To install the GitHub release's CPAN-format tarball into your account:
 
 ```sh
-tar -xzf App-Pvim-0.1.13.tar.gz
-cd App-Pvim-0.1.13
+tar -xzf App-Pvim-0.1.16.tar.gz
+cd App-Pvim-0.1.16
 perl Makefile.PL INSTALL_BASE="$HOME/.local/pvim"
 make test
 make install

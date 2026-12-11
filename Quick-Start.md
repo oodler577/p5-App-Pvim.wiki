@@ -2,18 +2,18 @@
 
 On a Linux system with a full Perl 5.10+ installation, including Debian with Perl
 5.40, open a shell inside your usual terminal emulator. macOS and WSL also provide
-suitable POSIX environments. Native Windows interactive mode is pending.
+suitable POSIX environments and Windows Command Prompt with Strawberry Perl.
 
 If you have no install privileges or build tools, use the standalone file:
 
 ```sh
-curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.13/pvim-standalone.pl -o pvim
+curl -fL https://github.com/oodler577/pvim/releases/download/v0.1.16/pvim-standalone.pl -o pvim
 chmod +x pvim
 ./pvim -v
 ./pvim practice.pl
 ```
 
-If curl is unavailable, download [pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.13/pvim-standalone.pl)
+If curl is unavailable, download [pvim-standalone.pl](https://github.com/oodler577/pvim/releases/download/v0.1.16/pvim-standalone.pl)
 on another machine and transfer it to the account. Save it as `pvim` and make it
 executable. Put it in a directory on PATH to call `pvim` from anywhere.
 The `pvim` release asset contains the same bytes.
@@ -22,7 +22,7 @@ If you have cpanm and the usual Perl build tools, including make, you can instal
 the CPAN-format tarball instead. pvim itself has no C code to compile:
 
 ```sh
-cpanm https://github.com/oodler577/pvim/releases/download/v0.1.13/App-Pvim-0.1.13.tar.gz
+cpanm https://github.com/oodler577/pvim/releases/download/v0.1.16/App-Pvim-0.1.16.tar.gz
 pvim -v
 pvim practice.pl
 ```

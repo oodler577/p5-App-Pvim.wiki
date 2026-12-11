@@ -9,15 +9,15 @@ environments**, in one Perl file using core modules and Perl 5.10+. Copy the
 standalone file into your account, make it executable, and use it. No root,
 compiler, build step or CPAN module installation needed.
 
-Current documented version: **0.1.13**. The editing modes, familiar motions,
+Current documented version: **0.1.16**. The editing modes, familiar motions,
 search/substitution, undo/redo, shell filters and optional perltidy are here.
-Large files use temporary disk storage. Visual selection, tabs, splits,
+Large files use temporary disk storage. Visual selection, splits,
 dot-repeat, Vimscript, plugins and crash recovery aren't implemented yet;
 editing is byte oriented. The [full manual](Full-Manual) covers what's available.
 
-You need a full Perl standard library, writable temporary space, a POSIX terminal
-and permission to run your own scripts. Interactive testing covers Linux and
-macOS; native Windows supports batch and engine use. See [Portability](Portability)
+You need a full Perl standard library, writable temporary space, and an
+interactive terminal. Use a POSIX tty on Unix or a Command Prompt with stock
+Strawberry Perl on Windows. See [Portability](Portability)
 for the test record. The opening title remains **pvim - portable vim clone**.
 
 **Start here:** [Quick Start](Quick-Start) · [Download and Installation](Installation) ·
