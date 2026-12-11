@@ -1,6 +1,6 @@
 # Full embedded manual
 
-Generated from `pvim --manual` for version 0.1.16.
+Generated from `pvim --manual` for version 0.1.17.
 
 ```text
 NAME
@@ -197,9 +197,15 @@ PERL FEATURES
     regexes, and "\t", ":pt" and ":perltidy" can format code if Perl::Tidy is installed
     for the Perl running pvim. The formatter is optional.
 
-    Syntax highlighting can wait; file text is plain for now. Yellow line numbers and
-    status colors are available. There is no completion, language server, buffer-aware
-    "perl -c", debugger or integrated test runner yet.
+    Use ":syntax on" for optional lexical highlighting, or ":syntax off" for plain text
+    (the default). File extensions and Perl or shell shebangs select a language.
+    ":setlocal syntax=html" selects it explicitly for the current buffer. Available
+    languages are perl, sh, bash, html, javascript, css, json and yaml. HTML switches to
+    CSS inside style elements and JavaScript or JSON inside typed script elements. A
+    distant jump may display plain text while the editor discovers multiline state.
+    Lines over 8192 bytes display plainly and restart lexical context on the next line.
+    There is no completion, language server, buffer-aware "perl -c", debugger or
+    integrated test runner yet.
 
     Batch commands use the same editing engine, so you can use it in scripts too.
     External commands and filters let you use whatever tools the host already has. See

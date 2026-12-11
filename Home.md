@@ -9,7 +9,7 @@ environments**, in one Perl file using core modules and Perl 5.10+. Copy the
 standalone file into your account, make it executable, and use it. No root,
 compiler, build step or CPAN module installation needed.
 
-Current documented version: **0.1.16**. The editing modes, familiar motions,
+Current documented version: **0.1.17**. The editing modes, familiar motions,
 search/substitution, undo/redo, shell filters and optional perltidy are here.
 Large files use temporary disk storage. Visual selection, splits,
 dot-repeat, Vimscript, plugins and crash recovery aren't implemented yet;
